@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRupee - Your Smart Financial Partner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a1a2e;
+            background: #fff;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #0d1b2a;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .logo span {
+            color: #2ecc71;
+        }
+
+        .logo .rupee {
+            color: #f39c12;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2ecc71;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-cibil {
+            background: transparent;
+            border: 2px solid #f39c12;
+            color: #f39c12;
+            padding: 8px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .btn-apply {
+            background: #2ecc71;
+            border: none;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* ANNOUNCEMENT BAR */
+        .announcement {
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 100%);
+            color: #fff;
+            padding: 80px 40px;
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 55%;
+        }
+
+        .hero-badge {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #2ecc71;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #a0b4c8;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .btn-primary {
+            background: #2ecc71;
+            color: #fff;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #27ae60;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            padding: 14px 30px;
+            border: 2px solid #fff;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: #0d1b2a;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2ecc71;
+        }
+
+        .stat-item .stat-label {
+            font-size: 0.8rem;
+            color: #a0b4c8;
+            margin-top: 4px;
+        }
+
+        /* ELIGIBILITY FORM */
+        .eligibility-form {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            width: 340px;
+            min-width: 300px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .eligibility-form h3 {
+            font-size: 1.2rem;
+            color: #0d1b2a;
+            margin-bottom: 5px;
+        }
+
+        .eligibility-form p {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #333;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            border-color: #2ecc71;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .form-checkbox input {
+            margin-top: 3px;
+            accent-color: #2ecc71;
+        }
+
+        .form-checkbox label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .form-checkbox a {
+            color: #2ecc71;
+        }
+
+        .btn-check-eligibility {
+            width: 100%;
+            background: #2ecc71;
+            color: #fff;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .form-security {
+            text-align: center;
+            font-size: 0.78rem;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        /* TRUST BAR */
+        .trust-bar {
+            background: #f0faf5;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            border-top: 3px solid #2ecc71;
+        }
+
+        .trust-item {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #27ae60;
+        }
+
+        /* PRODUCTS */
+        .section {
+            padding: 70px 40px;
+        }
+
+        .section-label {
+            color: #2ecc71;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            color: #0d1b2a;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #fff;
+            border: 1.5px solid #e8f5e9;
+            border-radius: 14px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(46, 204, 113, 0.15);
+        }
+
+        .product-icon {
+            width: 65px;
+            height: 65px;
+            background: #e8f5e9;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 15px;
+        }
+
+        .product-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0d1b2a;
+            margin-bottom: 8px;
+        }
+
+        .product-card p {
+            font-size: 0.82rem;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .product-rate {
+            color: #2ecc71;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .product-link {
+            color: #2ecc71;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* CIBIL */
+        .cibil-section {
+            background: linear-gradient(135deg, #0d1b2a, #1a3a5c);
+            color: #fff;
+            padding: 70px 40px;
+        }
+
+        .cibil-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .cibil-content {
+            flex: 1;
+        }
+
+        .cibil-content .section-label {
+            text-align: left;
+        }
+
+        .cibil-content .section-title {
+            text-align: left;
+            color: #fff;
+        }
+
+        .cibil-content .section-subtitle {
+            text-align: left;
+            color: #a0b4c8;
+        }
+
+        .cibil-features {
+            list-style: none;
+            margin: 20px 0 30px;
+        }
+
+        .cibil-features li {
+            padding: 8px 0;
+            color: #a0b4c8;
+            font-size: 0.95rem;
+        }
+
+        .cibil-features li::before {
+            content: "✓ ";
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        .cibil-widget {
+            background: rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            min-width: 280px;
+        }
+
+        .cibil-score-display {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #2ecc71;
+            margin-bottom: 5px;
+        }
+
+        .cibil-score-label {
+            color: #a0b4c8;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .cibil-badge {
+            background: rgba(46,204,113,0.2);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .cibil-scale {
+            font-size: 0.75rem;
+            color: #a0b4c8;
+            line-height: 1.8;
+        }
+
+        /* EMI CALCULATOR */
+        .emi-section {
+            background: #f8fffe;
+            padding: 70px 40px;
+        }
+
+        .emi-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        .emi-controls {
+            flex: 1;
+            background: #fff;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+        }
+
+        .emi-controls h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0d1b2a;
+            margin-bottom: 5px;
+        }
+
+        .emi-controls p {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .slider-group {
+            margin-bottom: 25px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .slider-label span {
+            color: #2ecc71;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #2ecc71;
+            height: 6px;
+        }
+
+        .slider-range {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .emi-result {
+            flex: 1;
+            background: linear-gradient(135deg, #0d1b2a, #1a3a5c);
+            border-radius: 16px;
+            padding: 35px;
+            color: #fff;
+        }
+
+        .emi-result h3 {
+            font-size: 1rem;
+            color: #a0b4c8;
+            margin-bottom: 5px;
+        }
+
+        .emi-amount {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #2ecc71;
+            margin-bottom: 5px;
+        }
+
+        .emi-sublabel {
+            font-size: 0.85rem;
+            color: #a0b4c8;
+            margin-bottom: 25px;
+        }
+
+        .emi-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .emi-breakdown-item {
+            background: rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .emi-breakdown-item .label {
+            font-size: 0.8rem;
+            color: #a0b4c8;
+            margin-bottom: 5px;
+        }
+
+        .emi-breakdown-item .value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* DSA */
+        .dsa-section {
+            padding: 70px 40px;
+            background: #fff;
+        }
+
+        .dsa-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+        }
+
+        .dsa-content {
+            flex: 1;
+        }
+
+        .commission-table {
+            background: #fff;
+            border: 1.5px solid #e8f5e9;
+            border-radius: 16px;
+            overflow: hidden;
+            min-width: 360px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+        }
+
+        .commission-table-header {
+            background: #f0faf5;
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .commission-table-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0d1b2a;
+        }
+
+        .commission-table-header p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .commission-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .commission-table th {
+            padding: 12px 20px;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .commission-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .commission-table td.commission-value {
+            color: #2ecc71;
+            font-weight: 700;
+        }
+
+        .who-can-apply {
+            background: #f0faf5;
+            padding: 15px 20px;
+            font-size: 0.85rem;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* STATS */
+        .stats-section {
+            background: #0d1b2a;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .stats-section .section-title {
+            color: #fff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 900px;
+            margin: 40px auto 0;
+        }
+
+        .stats-item {
+            text-align: center;
+        }
+
+        .stats-item .number {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #2ecc71;
+        }
+
+        .stats-item .label {
+            font-size: 0.85rem;
+            color: #a0b4c8;
+            margin-top: 8px;
+        }
+
+        /* PARTNERS */
+        .partners-section {
+            padding: 60px 40px;
+            background: #f8fffe;
+            text-align: center;
+        }
+
+        .partners-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 900px;
+            margin: 30px auto 0;
+        }
+
+        .partner-badge {
+            background: #fff;
+            border: 1.5px solid #e0e0e0;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-section {
+            padding: 70px 40px;
+            background: #fff;
+        }
+
+        .testimonials-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .testimonial-card {
+            border: 1.5px solid #e8e8e8;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .stars {
+            color: #f39c12;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-card blockquote {
+            font-size: 0.95rem;
+            color: #444;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .reviewer-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #2ecc71;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: #0d1b2a;
+            font-size: 0.95rem;
+        }
+
+        .reviewer-type {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* FAQ */
+        .faq-section {
+            padding: 70px 40px;
+            background: #f8fffe;
+        }
+
+        .faq-inner {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1.5px solid #e8f5e9;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 18px 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #0d1b2a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+        }
+
+        .faq-question:hover {
+            background: #f0faf5;
+        }
+
+        .faq-answer {
+            padding: 0 20px 18px;
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.7;
+            background: #fff;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: #fff;
+            text-align: center;
+            padding: 70px 40px;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: #fff;
+            color: #27ae60;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-outline-white {
+            background: transparent;
+            color: #fff;
+            padding: 14px 30px;
+            border: 2px solid #fff;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #0d1b2a;
+            color: #a0b4c8;
+            padding: 60px 40px 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .footer-contact {
+            font-size: 0.85rem;
+            line-height: 2;
+        }
+
+        .footer-contact a {
+            color: #2ecc71;
+            text-decoration: none;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: background 0.3s;
+        }
+
+        .social-icon:hover {
+            background: #2ecc71;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #a0b4c8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #2ecc71;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: gap;
+        }
+
+        .footer-bottom p {
+            font-size: 0.82rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            color: #a0b4c8;
+            text-decoration: none;
+            font-size: 0.82rem;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: #2ecc71;
+        }
+
+        .iso-badge {
+            font-size: 0.78rem;
+            color: #666;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* WHATSAPP FLOAT */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 56px;
+            height: 56px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            z-index: 9999;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float svg {
+            width: 30px;
+            height: 30px;
+            fill: #fff;
+        }
+
+        /* COOKIE BANNER */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #0d1b2a;
+            color: #a0b4c8;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            z-index: 9998;
+            font-size: 0.85rem;
+            border-top: 2px solid #2ecc71;
+        }
+
+        .cookie-banner a {
+            color: #2ecc71;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-decline {
+            background: transparent;
+            border: 1px solid #666;
+            color: #666;
+            padding: 7px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-accept {
+            background: #2ecc71;
+            border: none;
+            color: #fff;
+            padding: 7px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                padding: 50px 20px;
+            }
+            .hero-content { max-width: 100%; }
+            .eligibility-form { width: 100%; min-width: unset; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .emi-inner, .dsa-inner, .cibil-inner { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement">
+    🎉 FREE CIBIL Score Check is now LIVE! Know your credit health in 60 seconds. <strong>Check Now →</strong>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">Smart<span>Rupee</span> <span class="rupee">₹</span></div>
+    <ul class="nav-links">
+        <li><a href="#">Loans ▾</a></li>
+        <li><a href="#">Insurance ▾</a></li>
+        <li><a href="#">Credit Cards</a></li>
+        <li><a href="#">Become a Partner</a></li>
+        <li><a href="#">EMI Calculator</a></li>
+        <li><a href="#">Blog</a></li>
+    </ul>
+    <div class="nav-buttons">
+        <button class="btn-cibil">⭐ Free CIBIL Score</button>
+        <button class="btn-apply">Apply Now</button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">✅ Trusted by 400+ Indians</div>
+        <h1>Your <span>Smart Financial Partner</span> for Every Dream</h1>
+        <p>Get Instant Loans, Check Free CIBIL Score & Explore the Best Financial Products — all at the Lowest Interest Rates with 100+ Bank Partners across India.</p>
+        <div class="hero-buttons">
+            <button class="btn-primary">Apply for a Loan →</button>
+            <button class="btn-secondary">Become a Partner</button>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">₹50 Cr+</div>
+                <div class="stat-label">Loans Disbursed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Bank Partners</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">Pan India</div>
+                <div class="stat-label">We have Pan India Presence through Virtually</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="eligibility-form">
+        <h3>Check Loan Eligibility</h3>
+        <p>Get matched with the best loan offer in 60 seconds — completely free.</p>
+        <div class="form-group">
+            <label>Loan Type</label>
+            <select>
+                <option value="">Select Loan Type</option>
+                <option>Home Loan</option>
+                <option>Personal Loan</option>
+                <option>Business Loan</option>
+                <option>Loan Against Property</option>
+                <option>Education Loan</option>
+                <option>Car Loan</option>
+                <option>Gold Loan</option>
+                <option>Used Car / Commercial Vehicle Loan</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Loan Amount (₹)</label>
+            <input type="text" placeholder="e.g. 5,00,000">
+        </div>
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="10-digit number">
+        </div>
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-checkbox">
+            <input type="checkbox" id="privacy">
+            <label for="privacy">I agree to <a href="#">Privacy Policy</a> and consent to being contacted.</label>
+        </div>
+        <button class="btn-check-eligibility">Check Eligibility — Free ✓</button>
+        <div class="form-security">🔒 256-bit SSL Secured &nbsp;|&nbsp; 🚫 No Spam</div>
+    </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+    <span class="trust-item">💰 100+ Bank Partners</span>
+    <span class="trust-item">⚡ Instant Approval</span>
+    <span class="trust-item">📊 Lowest Interest Rates</span>
+    <span class="trust-item">🔒 100% Data Secure</span>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section">
+    <div class="section-label">WHAT WE OFFER</div>
+    <h2 class="section-title">Financial Products Tailored for You</h2>
+    <p class="section-subtitle">From personal dreams to business goals — SmartRupee connects you to the right loan at the right rate.</p>
+    <div class="products-grid">
+        <div class="product-card">
+            <div class="product-icon">🏠</div>
+            <h3>Home Loan</h3>
+            <p>Turn your dream home into reality with flexible repayment options.</p>
+            <div class="product-rate">Starting @ 7.25% p.a.</div>
+            <a href="#" class="product-link">Check Eligibility →</a>
+        </div>
+        <div class="product-card">
+            <div class="product-icon">💼</div>
+            <h3>Personal Loan</h3>
+            <p>Instant funds for medical, travel, wedding or any personal need.</p>
+            <div class="product-rate">Starting @ 9.99% p.a.</div>
+            <a href="#" class="product-link">Check Eligibility →</a>
+        </div>
+        <div class="product-card">
+            <div class="product-icon">🏢</div>
+            <h3>Business Loan</h3>
+            <p>Fuel your business growth with collateral-free financing solutions.</p>
+            <div class="product-rate">Starting @ 14% p.a.</div>
+            <a href="#" class="product-link">Check Eligibility →</a>
+        </div>
+        <div class="product-card">
+            <div class="product-icon">🏦</div>
+            <h3>Loan Against Property</h3>
+            <p>Unlock your property value with high-value secured loans.</p>
+            <div class="product-rate">Starting @ 9% p.a.</div>
+            <a href="#" class="product-link">Check Eligibility →</a>
+        </div>
+        <div class="product-card">
+            <div class="product-icon">🎓</div>
+            <h3>Education Loan</h3>
+            <p>Invest in your future — India or abroad — with easy repayment.</p>
+            <div class="product-rate">Starting @ 8.85% p.a.</div>
+            <a href="#" class="product-link">Check Eligibility →</a>
+        </div>
+        <div class="product-card">
+            <div class="product-icon">🚗</div>
+            <h3>Car Loan</h3>
+            <p>Drive your dream car — new or used — with quick disbursal.</p>
+            <div class="product-rate">Starting @ 7.75% p.a.</div>
+            <a href="#" class="product-link">Check Eligibility →</a>
+        </div>
+        <div class="product-card">
+            <div class="product-icon">🪙</div>
+            <h3>Gold Loan</h3>
+            <p>Get instant cash against your gold jewellery at best rates.</p>
+            <div class="product-rate">Starting @ 7% p.a.</div>
+            <a href="#" class="product-link">Check Eligibility →</a>
+        </div>
+        <div class="product-card">
+            <div class="product-icon">🚛</div>
+            <h3>Used Car / Commercial Vehicle</h3>
+            <p>Finance your used car or commercial vehicle with easy EMIs.</p>
+            <div class="product-rate">Starting @ 7.75% p.a.</div>
+            <a href="#" class="product-link">Check Eligibility →</a>
+        </div>
+    </div>
+</section>
+
+<!-- CIBIL -->
+<section class="cibil-section">
+    <div class="cibil-inner">
+        <div class="cibil-content">
+            <div class="section-label">FREE SERVICE</div>
+            <h2 class="section-title">Check Your CIBIL Score — Absolutely Free</h2>
+            <p class="section-subtitle">Your CIBIL Score is the key to unlocking the best loan offers. Know your score in 60 seconds — it won't affect your credit rating.</p>
+            <ul class="cibil-features">
+                <li>No impact on your credit score (soft inquiry)</li>
+                <li>Get personalized loan recommendations</li>
+                <li>Full credit report analysis included</li>
+                <li>Tips to improve your score</li>
+            </ul>
+            <button class="btn-primary">Check My CIBIL Score Free →</button>
+        </div>
+        <div class="cibil-widget">
+            <div class="cibil-score-display">762</div>
+            <div class="cibil-score-label">out of 900</div>
+            <div class="cibil-badge">✅ GOOD Score — Eligible for Best Rates!</div>
+            <div class="cibil-scale">
+                300–549 Poor &nbsp;|&nbsp; 550–649 Fair<br>
+                650–749 Good &nbsp;|&nbsp; 750–900 Excellent
+            </div>
+            <br>
+            <div style="display:flex; gap:20px; justify-content:center; margin-top:10px;">
+                <div style="text-align:center;">
+                    <div style="font-size:1.4rem; font-weight:800; color:#2ecc71;">96%</div>
+                    <div style="font-size:0.75rem; color:#a0b4c8;">Loan Approval Rate</div>
+                </div>
+                <div style="text-align:center;">
+                    <div style="font-size:1.4rem; font-weight:800; color:#2ecc71;">24 hrs</div>
+                    <div style="font-size:0.75rem; color:#a0b4c8;">Avg. Disbursal Time</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EMI CALCULATOR -->
+<section class="emi-section">
+    <div class="section-label">FREE TOOL</div>
+    <h2 class="section-title">EMI Calculator</h2>
+    <p class="section-subtitle">Plan your finances before you apply. Adjust the sliders to find the right EMI for your budget.</p>
+    <div class="emi-inner">
+        <div class="emi-controls">
+            <h3>Loan Details</h3>
+            <p>Adjust sliders to calculate your monthly EMI instantly.</p>
+            <div class="slider-group">
+                <div class="slider-label">Loan Amount <span id="loanAmtDisplay">₹5,00,000</span></div>
+                <input type="range" id="loanAmt" min="50000" max="5000000" step="50000" value="500000" oninput="calcEMI()">
+                <div class="slider-range"><span>₹50K</span><span>₹50L</span></div>
+            </div>
+            <div class="slider-group">
+                <div class="slider-label">Interest Rate (p.a.) <span id="rateDisplay">10.5%</span></div>
+                <input type="range" id="rate" min="6" max="24" step="0.1" value="10.5" oninput="calcEMI()">
+                <div class="slider-range"><span>6%</span><span>24%</span></div>
+            </div>
+            <div class="slider-group">
+                <div class="slider-label">Loan Tenure <span id="tenureDisplay">2 Years</span></div>
+                <input type="range" id="tenure" min="6" max="360" step="6" value="24" oninput="calcEMI()">
+                <div class="slider-range"><span>6 Mo</span><span>30 Yrs</span></div>
+            </div>
+            <button class="btn-primary" style="width:100%">Apply at This Rate →</button>
+        </div>
+        <div class="emi-result">
+            <h3>Your Monthly EMI</h3>
+            <div class="emi-amount" id="emiDisplay">₹23,188</div>
+            <div class="emi-sublabel">per month</div>
+            <div class="emi-breakdown">
+                <div class="emi-breakdown-item">
+                    <div class="label">Principal Amount</div>
+                    <div class="value" id="principalDisplay">₹5,00,000</div>
+                </div>
+                <div class="emi-breakdown-item">
+                    <div class="label">Total Interest</div>
+                    <div class="value" id="interestDisplay">₹56,512</div>
+                </div>
+                <div class="emi-breakdown-item">
+                    <div class="label">Total Payment</div>
+                    <div class="value" id="totalDisplay">₹5,56,512</div>
+                </div>
+                <div class="emi-breakdown-item">
+                    <div class="label">Loan Tenure</div>
+                    <div class="value" id="tenureResult">24 Mo</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DSA -->
+<section class="dsa-section">
+    <div class="dsa-inner">
+        <div class="dsa-content">
+            <div class="section-label">EARN WITH US</div>
+            <h2 class="section-title">Become a SmartRupee DSA Partner & Earn Unlimited</h2>
+            <p class="section-subtitle" style="text-align:left;">Join 10,000+ DSA partners earning high commissions by referring customers to financial products. No investment required.</p>
+            <div style="display:flex; gap:15px; flex-wrap:wrap; margin-top:25px;">
+                <button class="btn-primary">Register as DSA Partner →</button>
+                <button class="btn-secondary" style="color:#0d1b2a; border-color:#0d1b2a;">Learn More</button>
+            </div>
+        </div>
+        <div class="commission-table">
+            <div class="commission-table-header">
+                <span style="font-size:1.5rem;">💰</span>
+                <div>
+                    <h3>Commission Structure</h3>
+                    <p>Earn on every successful disbursal</p>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Loan Type</th>
+                        <th>Avg. Commission</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🏠 Home Loan</td>
+                        <td class="commission-value">0.25% – 0.50%</td>
+                    </tr>
+                    <tr>
+                        <td>💼 Personal Loan</td>
+                        <td class="commission-value">0.50% – 3.25%</td>
+                    </tr>
+                    <tr>
+                        <td>🏢 Business Loan</td>
+                        <td class="commission-value">0.80% – 3.75%</td>
+                    </tr>
+                    <tr>
+                        <td>🏦 Loan Against Property</td>
+                        <td class="commission-value">0.35% – 0.75%</td>
+                    </tr>
+                    <tr>
+                        <td>🚛 Used Car / Commercial Vehicle Loan</td>
+                        <td class="commission-value">0.50% – 2%</td>
+                    </tr>
+                    <tr>
+                        <td>🚗 Car Loan</td>
+                        <td class="commission-value">0.50% – 1%</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="who-can-apply">
+                🎯 <strong>Who Can Apply?</strong> Loan agents, ex-bankers, insurance agents, CAs, homemakers, freelancers — anyone 18+ with valid KYC documents.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+    <div class="section-label" style="color:#2ecc71;">OUR NUMBERS</div>
+    <h2 class="section-title">Why India Trusts SmartRupee</h2>
+    <div class="stats-grid">
+        <div class="stats-item">
+            <div class="number">400+</div>
+            <div class="label">Happy Customers</div>
+        </div>
+        <div class="stats-item">
+            <div class="number">₹50 Cr+</div>
+            <div class="label">Loans Disbursed</div>
+        </div>
+        <div class="stats-item">
+            <div class="number">100+</div>
+            <div class="label">Bank & NBFC Partners</div>
+        </div>
+        <div class="stats-item">
+            <div class="number">Pan India</div>
+            <div class="label">We have Pan India Presence through Virtually</div>
+        </div>
+    </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners-section">
+    <div class="section-label">OUR LENDING NETWORK</div>
+    <h2 class="section-title">100+ Trusted Bank & NBFC Partners</h2>
+    <div class="partners-grid">
+        <div class="partner-badge">SBI</div>
+        <div class="partner-badge">HDFC Bank</div>
+        <div class="partner-badge">ICICI Bank</div>
+        <div class="partner-badge">Axis Bank</div>
+        <div class="partner-badge">Kotak Mahindra</div>
+        <div class="partner-badge">Bajaj Finserv</div>
+        <div class="partner-badge">Tata Capital</div>
+        <div class="partner-badge">PNB Housing</div>
+        <div class="partner-badge">L&T Finance</div>
+        <div class="partner-badge">Piramal Finance</div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+    <div class="section-label">CUSTOMER STORIES</div>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-subtitle">Real stories from real people who achieved their financial goals with SmartRupee.</p>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>"SmartRupee helped me get my home loan approved in just 48 hours! The relationship manager was incredibly helpful throughout. Best interest rate I could find anywhere."</blockquote>
+            <div class="reviewer">
+                <div class="reviewer-avatar">SK</div>
+                <div>
+                    <div class="reviewer-name">Suresh Kumar</div>
+                    <div class="reviewer-type">Home Loan Customer, Mumbai</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>"I applied for a personal loan online and got disbursed the same day. The process was seamless and transparent. Highly recommend SmartRupee to everyone!"</blockquote>
+            <div class="reviewer">
+                <div class="reviewer-avatar">PD</div>
+                <div>
+                    <div class="reviewer-name">Pooja Desai</div>
+                    <div class="reviewer-type">Personal Loan Customer, Delhi</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <blockquote>"Joined as a DSA Partner 6 months ago. Already earning ₹80,000+ per month just by referring customers. The commission structure is transparent and payouts are always on time."</blockquote>
+            <div class="reviewer">
+                <div class="reviewer-avatar">AM</div>
+                <div>
+                    <div class="reviewer-name">Arun Mehta</div>
+                    <div class="reviewer-type">DSA Partner, Pune</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+    <div class="section-label">FAQS</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-inner" style="margin-top:40px;">
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                What is the minimum CIBIL score required for a personal loan?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">Most lenders require a minimum CIBIL score of 650–700 for a personal loan. A score of 750+ ensures you get the best interest rates and higher loan amounts.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                Does checking my CIBIL score affect my credit rating?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">No. Checking your own CIBIL score is a "soft inquiry" and does not impact your credit rating in any way.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                How long does it take to get a personal loan approved?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">With SmartRupee, most personal loans are approved within 24 hours and disbursed within 1–3 business days, depending on the lender and documentation.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                What documents are required for a home loan application?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">Typically: Identity proof (Aadhaar/PAN), address proof, last 3–6 months bank statements, salary slips or ITR, and property documents.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                Is my personal and financial data secure with SmartRupee?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">Yes. We use 256-bit SSL encryption and are ISO 27001 certified. Your data is never shared without your consent.</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <h2>Ready to Make Your Next Smart Financial Move?</h2>
+    <p>Apply in 3 minutes. Get matched with the best loan offer. 100% free, no obligation.</p>
+    <div class="cta-buttons">
+        <button class="btn-white">Apply for a Loan →</button>
+        <button class="btn-outline-white">Become a Partner</button>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <span class="logo">Smart<span>Rupee</span> <span class="rupee">₹</span></span>
+            <p>India's trusted financial partner — connecting borrowers with the best loans and partners with unlimited earning potential.</p>
+            <div class="footer-contact">
+                📞 Toll Free: <a href="tel:8425844445">8425844445</a><br>
+                ✉️ <a href="mailto:virendra.m@smartrupee.co">virendra.m@smartrupee.co</a>
+            </div>
+            <div class="footer-social">
+                <a href="#" class="social-icon">f</a>
+                <a href="#" class="social-icon">𝕏</a>
+                <a href="#" class="social-icon">in</a>
+                <a href="#" class="social-icon">📷</a>
+                <a href="#" class="social-icon">▶</a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Loans</h4>
+            <ul>
+                <li><a href="#">Home Loan</a></li>
+                <li><a href="#">Personal Loan</a></li>
+                <li><a href="#">Business Loan</a></li>
+                <li><a href="#">Loan Against Property</a></li>
+                <li><a href="#">Education Loan</a></li>
+                <li><a href="#">Car Loan</a></li>
+                <li><a href="#">Gold Loan</a></li>
+                <li><a href="#">Used Car / Commercial Vehicle</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>DSA Program</h4>
+            <ul>
+                <li><a href="#">Become a Partner</a></li>
+                <li><a href="#">Personal Loan DSA</a></li>
+                <li><a href="#">Home Loan DSA</a></li>
+                <li><a href="#">Business Loan DSA</a></li>
+                <li><a href="#">Used Car / CV DSA</a></li>
+                <li><a href="#">Commission Structure</a></li>
+            </ul>
+            <h4 style="margin-top:20px;">Tools</h4>
+            <ul>
+                <li><a href="#">Free CIBIL Score</a></li>
+                <li><a href="#">EMI Calculator</a></li>
+                <li><a href="#">Knowledge Center</a></li>
+                <li><a href="#">Financial Blog</a></li>
+                <li><a href="#">FAQs</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Grievance Redressal</a></li>
+                <li><a href="#">Data Security Policy</a></li>
+                <li><a href="#">Lending Partners</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="iso-badge">🛡️ ISO 27001 Certified | RBI Compliant</div>
+    <div class="footer-bottom" style="margin-top:20px;">
+        <p>© 2025 SmartRupee Financial Services. All rights reserved.</p>
+        <div class="footer-bottom-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Sitemap</a>
+            <a href="#">Disclaimer</a>
+        </div>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="[wa.me](https://wa.me/918425844445?text=Hi%2C%20I%20want%20to%20apply%20for%20a%20loan)" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" xmlns="[w3.org](http://www.w3.org/2000/svg)">
+        <path d="M16 0C7.163 0 0 7.163 0 16c0 2.837.744 5.507 2.043 7.824L0 32l8.385-2.02A15.938 15.938 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.761-1.843l-.485-.287-5.02 1.209 1.243-4.887-.317-.503A13.267 13.267 0 0 1 2.667 16C2.667 8.648 8.648 2.667 16 2.667S29.333 8.648 29.333 16 23.352 29.333 16 29.333zm7.293-9.907c-.4-.2-2.363-1.163-2.73-1.296-.367-.133-.633-.2-.9.2-.267.4-1.033 1.296-1.267 1.563-.233.267-.467.3-.867.1-.4-.2-1.688-.623-3.215-1.983-1.188-1.06-1.99-2.37-2.223-2.77-.233-.4-.025-.615.175-.815.18-.18.4-.467.6-.7.2-.233.267-.4.4-.667.133-.267.067-.5-.033-.7-.1-.2-.9-2.167-1.233-2.967-.324-.78-.653-.674-.9-.687l-.767-.013c-.267 0-.7.1-1.067.5-.367.4-1.4 1.367-1.4 3.333s1.433 3.867 1.633 4.133c.2.267 2.82 4.307 6.833 6.033.955.413 1.7.66 2.28.845.958.305 1.83.262 2.52.159.768-.115 2.363-.967 2.697-1.9.333-.933.333-1.733.233-1.9-.1-.167-.367-.267-.767-.467z"/>
+    </svg>
+</a>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner">
+    <span>🍪 We use cookies to enhance your experience and analyse site usage. By continuing, you agree to our <a href="#">Privacy Policy</a>.</span>
+    <div class="cookie-buttons">
+        <button class="btn-decline" onclick="document.getElementById('cookieBanner').style.display='none'">Decline</button>
+        <button class="btn-accept" onclick="document.getElementById('cookieBanner').style.display='none'">Accept All</button>
+    </div>
+</div>
+
+<script>
+    // EMI CALCULATOR
+    function calcEMI() {
+        const P = parseFloat(document.getElementById('loanAmt').value);
+        const annualRate = parseFloat(document.getElementById('rate').value);
+        const tenureMonths = parseInt(document.getElementById('tenure').value);
+
+        const r = annualRate / 12 / 100;
+        const emi = P * r * Math.pow(1 + r, tenureMonths) / (Math.pow(1 + r, tenureMonths) - 1);
+        const totalPayment = emi * tenureMonths;
+        const totalInterest = totalPayment - P;
+
+        document.getElementById('loanAmtDisplay').textContent = '₹' + P.toLocaleString('en-IN');
+        document.getElementById('rateDisplay').textContent = annualRate + '%';
+        document.getElementById('tenureDisplay').textContent = tenureMonths >= 12
+            ? Math.round(tenureMonths / 12) + ' Year' + (tenureMonths >= 24 ? 's' : '')
+            : tenureMonths + ' Mo';
+
+        document.getElementById('emiDisplay').textContent = '₹' + Math.round(emi).toLocaleString('en-IN');
+        document.getElementById('principalDisplay').textContent = '₹' + P.toLocaleString('en-IN');
+        document.getElementById('interestDisplay').textContent = '₹' + Math.round(totalInterest).toLocaleString('en-IN');
+        document.getElementById('totalDisplay').textContent = '₹' + Math.round(totalPayment).toLocaleString('en-IN');
+        document.getElementById('tenureResult').textContent = tenureMonths + ' Mo';
+    }
+
+    // FAQ TOGGLE
+    function toggleFAQ(el) {
+        const item = el.parentElement;
+        item.classList.toggle('active');
+        el.querySelector('span').textContent = item.classList.contains('active') ? '−' : '+';
+    }
+
+    // Initialize EMI
+    calcEMI();
+</script>
+
+</body>
+</html>
